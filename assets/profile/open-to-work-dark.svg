@@ -1,44 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 494" width="1200" height="494" role="img" aria-label="Mohammad Montasim Al Mamun Shuvo: open to work">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 492" width="1200" height="492" role="img" aria-label="Mohammad Montasim Al Mamun Shuvo: open to work" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif">
   <title>Open to Work</title>
-  <desc>Mohammad Montasim Al Mamun Shuvo is open to full-time senior frontend or full-stack product roles.</desc>
+  <desc>Mohammad Montasim Al Mamun Shuvo is open to work. Roles of interest include Forward Deployed Engineer (FDE) and senior full-stack product roles. Engagement types include full-time, part-time, consultancy, freelance.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .status-dot { animation: status-pulse 2.2s ease-in-out infinite; }
+      .status-ripple { animation: status-ripple 4.4s ease-out infinite; }
+      .accent-shift { animation: accent-shift 12s ease-in-out infinite; }
+      .blue-glow { animation: blue-drift 18s ease-in-out infinite; }
+      .pink-glow { animation: pink-drift 22s ease-in-out infinite; }
+    }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes status-ripple {
+      0% { opacity: 0.55; transform: scale(1); }
+      42%, 100% { opacity: 0; transform: scale(2.7); }
+    }
+    @keyframes accent-shift {
+      50% { opacity: 0.35; }
+    }
+    @keyframes blue-drift {
+      50% { transform: translate(-90px, 35px); }
+    }
+    @keyframes pink-drift {
+      50% { transform: translate(-65px, -36px); }
+    }
+  </style>
   <defs>
     <linearGradient id="live" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#00B8B5"/><stop offset="1" stop-color="#EB008B"/>
     </linearGradient>
-    <clipPath id="card"><rect x="1" y="1" width="1198" height="492" rx="18"/></clipPath>
+    <radialGradient id="blue-glow">
+      <stop offset="0" stop-color="#2F6BFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink-glow">
+      <stop offset="0" stop-color="#E0367A" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#E0367A" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect x="1" y="1" width="1198" height="490" rx="18"/></clipPath>
   </defs>
 
   <g clip-path="url(#card)">
-  <rect width="1200" height="494" fill="#0A101F"/>
-  <rect width="1200" height="5" fill="url(#live)"/>
+  <rect width="1200" height="492" fill="#0B1A3A"/>
+  <circle class="blue-glow" cx="1030" cy="40" r="360" fill="url(#blue-glow)"/>
+  <circle class="pink-glow" cx="1150" cy="492" r="300" fill="url(#pink-glow)"/>
+  <circle cx="120" cy="512" r="260" fill="url(#blue-glow)" opacity="0.5"/>
+  <rect y="1" width="1200" height="3" fill="url(#live)"/>
+  <g transform="translate(1200 0) scale(-1 1)">
+    <rect class="accent-shift" y="1" width="1200" height="3" fill="url(#live)" opacity="0"/>
   </g>
-  <rect x="1" y="1" width="1198" height="492" rx="18" fill="none" stroke="rgba(255,255,255,0.10)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="490" rx="18" fill="none" stroke="rgba(255,255,255,0.10)"/>
 
-  <!-- The status dot is the one animated element: it is the one fact with a shelf life. -->
-  <rect x="64" y="64" width="172" height="32" rx="16" fill="rgba(0,184,181,0.12)" stroke="#00B8B5" stroke-width="1.2"/>
-  <circle cx="84" cy="80" r="5" fill="#00B8B5">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="100" y="80" dominant-baseline="central" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#5EEAD4" letter-spacing="2">OPEN TO WORK</text>
+  <g transform="translate(68 87)" aria-hidden="true">
+    <circle class="status-ripple" r="4" fill="none" stroke="#00B8B5" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity="0"/>
+    <circle class="status-dot" r="4" fill="#00B8B5"/>
+  </g>
+  <text x="84" y="92" font-size="15" font-weight="500" fill="#5EEAD4" letter-spacing="2.7">OPEN TO WORK</text>
 
-  <text x="64" y="162" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-size="46" font-weight="800" fill="#F1F5F9" letter-spacing="-1.2">Mohammad Montasim Al Mamun Shuvo</text>
-  <text x="64" y="196" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-size="19" fill="#CBD5E1">AI-First Full-Stack Engineer · Real-Time, AI-Driven Products · React, Next.js, Node.js, TypeScript</text>
+  <text x="64" y="177" font-family="'Bodoni Moda', Didot, 'Bodoni MT', 'Times New Roman', serif" font-size="60.8" font-weight="400" textLength="1003.2" lengthAdjust="spacingAndGlyphs" fill="#F1F5F9">Mohammad Montasim Al Mamun Shuvo</text>
 
-  <line x1="64" y1="226" x2="1136" y2="226" stroke="rgba(255,255,255,0.10)"/>
+  <line x1="64" y1="217" x2="1136" y2="217" stroke="rgba(255,255,255,0.10)"/>
 
-  <text x="64" y="260" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#00B8B5" letter-spacing="3.5">LOOKING FOR</text>
-  <text x="624" y="260" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#EB008B" letter-spacing="3.5">NOT LOOKING FOR</text>
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif" font-size="16">
-    <circle cx="68" cy="285" r="3.5" fill="#00B8B5"/><text x="84" y="290" fill="#CBD5E1">Senior frontend or full-stack product roles</text>
-    <circle cx="68" cy="313" r="3.5" fill="#00B8B5"/><text x="84" y="318" fill="#CBD5E1">Real-time, AI-driven or SaaS products</text>
-    <circle cx="68" cy="341" r="3.5" fill="#00B8B5"/><text x="84" y="346" fill="#CBD5E1">Remote, hybrid, or on-site in Dhaka</text>
-    <path d="M624 281 l8 8 M632 281 l-8 8" stroke="#EB008B" stroke-width="1.6" stroke-linecap="round"/><text x="644" y="290" fill="#94A3B8">Junior or mid-level roles</text>
+  <text x="64" y="255" font-size="13" font-weight="500" fill="#00B8B5" letter-spacing="2.4">LOOKING FOR</text>
+  <text x="624" y="255" font-size="13" font-weight="500" fill="#EB008B" letter-spacing="2.4">NOT LOOKING FOR</text>
+  <g font-size="18">
+    <circle cx="68" cy="280" r="3.5" fill="#00B8B5"/><text x="84" y="285" fill="#CBD5E1">Forward Deployed Engineer (FDE)</text>
+    <circle cx="68" cy="310" r="3.5" fill="#00B8B5"/><text x="84" y="315" fill="#CBD5E1">Senior full-stack product roles</text>
+    <circle cx="68" cy="340" r="3.5" fill="#00B8B5"/><text x="84" y="345" fill="#CBD5E1">Remote, hybrid, or on-site in Dhaka</text>
+    <path d="M624 276 l8 8 M632 276 l-8 8" stroke="#EB008B" stroke-width="1.6" stroke-linecap="round"/><text x="644" y="285" fill="#94A3B8">Junior or mid-level roles</text>
   </g>
 
-  <line x1="64" y1="376" x2="1136" y2="376" stroke="rgba(255,255,255,0.10)"/>
-  <g font-family="ui-monospace, Menlo, Consolas, monospace">
-    <text x="64" y="410" font-size="10" fill="#64748B" letter-spacing="2.5">AVAILABLE</text><text x="64" y="434" font-size="16" font-weight="700" fill="#F1F5F9">After notice</text>
-    <text x="344" y="410" font-size="10" fill="#64748B" letter-spacing="2.5">TIMEZONE</text><text x="344" y="434" font-size="16" font-weight="700" fill="#F1F5F9">UTC+6 (Dhaka)</text>
-    <text x="624" y="410" font-size="10" fill="#64748B" letter-spacing="2.5">TYPE</text><text x="624" y="434" font-size="16" font-weight="700" fill="#F1F5F9">Full-time</text>
+  <line x1="64" y1="375" x2="1136" y2="375" stroke="rgba(255,255,255,0.10)"/>
+  <g>
+    <text x="64" y="412" font-size="13" font-weight="500" fill="#A3AFC5" letter-spacing="2.4">AVAILABLE</text><text x="64" y="441" font-size="18" fill="#F1F5F9">After notice</text>
+    <text x="344" y="412" font-size="13" font-weight="500" fill="#A3AFC5" letter-spacing="2.4">TIMEZONE</text><text x="344" y="441" font-size="18" fill="#F1F5F9">UTC+6 (Dhaka)</text>
+    <text x="624" y="412" font-size="13" font-weight="500" fill="#A3AFC5" letter-spacing="2.4">TYPE</text><text x="624" y="441" font-size="18" fill="#F1F5F9">Full-time, Part-time, Consultancy, Freelance</text>
   </g>
 </svg>
