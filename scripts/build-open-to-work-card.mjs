@@ -12,45 +12,46 @@ const outDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'pr
 
 const card = {
     name: 'Mohammad Montasim Al Mamun Shuvo',
-    role: 'AI-First Full-Stack Engineer · Real-Time, AI-Driven Products · React, Next.js, Node.js, TypeScript',
     lookingFor: [
-        'Senior frontend or full-stack product roles',
-        'Real-time, AI-driven or SaaS products',
+        'Forward Deployed Engineer (FDE)',
+        'Senior full-stack product roles',
         'Remote, hybrid, or on-site in Dhaka',
     ],
     notLookingFor: ['Junior or mid-level roles'],
     facts: [
         ['AVAILABLE', 'After notice'],
         ['TIMEZONE', 'UTC+6 (Dhaka)'],
-        ['TYPE', 'Full-time'],
+        ['TYPE', 'Full-time, Part-time, Consultancy, Freelance'],
     ],
 };
 
 const themes = {
     dark: {
-        card: '#0A101F',
+        card: '#0B1A3A',
+        glowOpacity: { blue: 0.38, pink: 0.3 },
+        glowMotion: { blue: [-90, 35, 18], pink: [-65, -36, 22] },
         border: 'rgba(255,255,255,0.10)',
         ink: '#F1F5F9',
         body: '#CBD5E1',
-        muted: '#64748B',
+        muted: '#A3AFC5',
         rule: 'rgba(255,255,255,0.10)',
         yes: '#00B8B5',
-        yesPill: 'rgba(0,184,181,0.12)',
         yesText: '#5EEAD4',
         no: '#EB008B',
         noText: '#94A3B8',
     },
     light: {
         card: '#F7F7F5',
-        border: '#E2E2DD',
+        glowOpacity: { blue: 0.22, pink: 0.18 },
+        glowMotion: { blue: [-200, 82, 8], pink: [-180, -65, 10] },
+        border: '#B9C2C5',
         ink: '#131316',
         body: '#22222A',
-        muted: '#8A8A84',
-        rule: '#E2E2DD',
-        yes: '#008280',
-        yesPill: '#D5F5F4',
+        muted: '#505A68',
+        rule: '#B9C2C5',
+        yes: '#006B68',
         yesText: '#04524F',
-        no: '#C50074',
+        no: '#A50061',
         noText: '#5A5A62',
     },
 };
@@ -59,7 +60,7 @@ const escape = (text) =>
     text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const SANS = "system-ui, -apple-system, 'Segoe UI', Helvetica, sans-serif";
-const MONO = 'ui-monospace, Menlo, Consolas, monospace';
+const SERIF = "'Bodoni Moda', Didot, 'Bodoni MT', 'Times New Roman', serif";
 
 // One grid for the whole card: equal padding on every side, two columns for
 // the lists, and four fact columns whose third lines up with the second list.
@@ -71,24 +72,25 @@ const COLS = [PAD, PAD + (INNER + GUTTER) / 2];
 const FACT_W = (INNER - GUTTER * 3) / 4;
 const FACT_X = [0, 1, 2, 3].map((i) => PAD + i * (FACT_W + GUTTER));
 const MARKER_GAP = 20;
-const LINE_H = 28;
+const LINE_H = 30;
 
 // Vertical rhythm, top to bottom (y values are text baselines unless noted).
 const Y = {};
-Y.pillTop = PAD;
-Y.pillMid = Y.pillTop + 16;
-Y.name = Y.pillTop + 32 + 32 + 34;
-Y.role = Y.name + 34;
-Y.rule1 = Y.role + 30;
-Y.label = Y.rule1 + 34;
+Y.status = 92;
+Y.name = Y.status + 85;
+Y.rule1 = Y.name + 40;
+Y.label = Y.rule1 + 38;
 Y.firstItem = Y.label + 30;
 const listRows = Math.max(card.lookingFor.length, card.notLookingFor.length);
 Y.rule2 = Y.firstItem + (listRows - 1) * LINE_H + 30;
-Y.factLabel = Y.rule2 + 34;
-Y.factValue = Y.factLabel + 24;
-const H = Y.factValue + PAD - 4;
+Y.factLabel = Y.rule2 + 37;
+Y.factValue = Y.factLabel + 29;
+const H = Y.factValue + 51;
 
 function build(t) {
+    const name = escape(card.name);
+    const { blue: [blueX, blueY, blueSeconds], pink: [pinkX, pinkY, pinkSeconds] } = t.glowMotion;
+
     const list = (items, x, marker, color) =>
         items
             .map((item, i) => {
@@ -104,47 +106,88 @@ function build(t) {
     const facts = card.facts
         .map(
             ([label, value], i) =>
-                `<text x="${FACT_X[i]}" y="${Y.factLabel}" font-size="10" fill="${t.muted}" letter-spacing="2.5">${label}</text><text x="${FACT_X[i]}" y="${Y.factValue}" font-size="16" font-weight="700" fill="${t.ink}">${escape(value)}</text>`,
+                `<text x="${FACT_X[i]}" y="${Y.factLabel}" font-size="13" font-weight="500" fill="${t.muted}" letter-spacing="2.4">${label}</text><text x="${FACT_X[i]}" y="${Y.factValue}" font-size="18" fill="${t.ink}">${escape(value)}</text>`,
         )
         .join('\n    ');
 
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escape(card.name)}: open to work">
+    const glowGradients = `
+    <radialGradient id="blue-glow">
+      <stop offset="0" stop-color="#2F6BFF" stop-opacity="${t.glowOpacity.blue}"/>
+      <stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pink-glow">
+      <stop offset="0" stop-color="#E0367A" stop-opacity="${t.glowOpacity.pink}"/>
+      <stop offset="1" stop-color="#E0367A" stop-opacity="0"/>
+    </radialGradient>`;
+    const backgroundGlows = `
+  <circle class="blue-glow" cx="${W - 170}" cy="40" r="360" fill="url(#blue-glow)"/>
+  <circle class="pink-glow" cx="${W - 50}" cy="${H}" r="300" fill="url(#pink-glow)"/>
+  <circle cx="120" cy="${H + 20}" r="260" fill="url(#blue-glow)" opacity="0.5"/>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${name}: open to work" font-family="${SANS}">
   <title>Open to Work</title>
-  <desc>${escape(card.name)} is open to ${escape(card.facts[2][1].toLowerCase())} ${escape(card.lookingFor[0].toLowerCase())}.</desc>
+  <desc>${name} is open to work. Roles of interest include ${escape(card.lookingFor[0])} and ${escape(card.lookingFor[1].toLowerCase())}. Engagement types include ${escape(card.facts[2][1].toLowerCase())}.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .status-dot { animation: status-pulse 2.2s ease-in-out infinite; }
+      .status-ripple { animation: status-ripple 4.4s ease-out infinite; }
+      .accent-shift { animation: accent-shift 12s ease-in-out infinite; }
+      .blue-glow { animation: blue-drift ${blueSeconds}s ease-in-out infinite; }
+      .pink-glow { animation: pink-drift ${pinkSeconds}s ease-in-out infinite; }
+    }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    @keyframes status-ripple {
+      0% { opacity: 0.55; transform: scale(1); }
+      42%, 100% { opacity: 0; transform: scale(2.7); }
+    }
+    @keyframes accent-shift {
+      50% { opacity: 0.35; }
+    }
+    @keyframes blue-drift {
+      50% { transform: translate(${blueX}px, ${blueY}px); }
+    }
+    @keyframes pink-drift {
+      50% { transform: translate(${pinkX}px, ${pinkY}px); }
+    }
+  </style>
   <defs>
     <linearGradient id="live" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${t.yes}"/><stop offset="1" stop-color="${t.no}"/>
-    </linearGradient>
+    </linearGradient>${glowGradients}
     <clipPath id="card"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18"/></clipPath>
   </defs>
 
   <g clip-path="url(#card)">
-  <rect width="${W}" height="${H}" fill="${t.card}"/>
-  <rect width="${W}" height="5" fill="url(#live)"/>
+  <rect width="${W}" height="${H}" fill="${t.card}"/>${backgroundGlows}
+  <rect y="1" width="${W}" height="3" fill="url(#live)"/>
+  <g transform="translate(${W} 0) scale(-1 1)">
+    <rect class="accent-shift" y="1" width="${W}" height="3" fill="url(#live)" opacity="0"/>
+  </g>
   </g>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="none" stroke="${t.border}"/>
 
-  <!-- The status dot is the one animated element: it is the one fact with a shelf life. -->
-  <rect x="${PAD}" y="${Y.pillTop}" width="172" height="32" rx="16" fill="${t.yesPill}" stroke="${t.yes}" stroke-width="1.2"/>
-  <circle cx="${PAD + 20}" cy="${Y.pillMid}" r="5" fill="${t.yes}">
-    <animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="${PAD + 36}" y="${Y.pillMid}" dominant-baseline="central" font-family="${MONO}" font-size="12" font-weight="700" fill="${t.yesText}" letter-spacing="2">OPEN TO WORK</text>
+  <g transform="translate(${PAD + 4} ${Y.status - 5})" aria-hidden="true">
+    <circle class="status-ripple" r="4" fill="none" stroke="${t.yes}" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity="0"/>
+    <circle class="status-dot" r="4" fill="${t.yes}"/>
+  </g>
+  <text x="${PAD + 20}" y="${Y.status}" font-size="15" font-weight="500" fill="${t.yesText}" letter-spacing="2.7">OPEN TO WORK</text>
 
-  <text x="${PAD}" y="${Y.name}" font-family="${SANS}" font-size="46" font-weight="800" fill="${t.ink}" letter-spacing="-1.2">${escape(card.name)}</text>
-  <text x="${PAD}" y="${Y.role}" font-family="${SANS}" font-size="19" fill="${t.body}">${escape(card.role)}</text>
+  <text x="${PAD}" y="${Y.name}" font-family="${SERIF}" font-size="60.8" font-weight="400" textLength="1003.2" lengthAdjust="spacingAndGlyphs" fill="${t.ink}">${name}</text>
 
   <line x1="${PAD}" y1="${Y.rule1}" x2="${W - PAD}" y2="${Y.rule1}" stroke="${t.rule}"/>
 
-  <text x="${COLS[0]}" y="${Y.label}" font-family="${MONO}" font-size="10" fill="${t.yes}" letter-spacing="3.5">LOOKING FOR</text>
-  <text x="${COLS[1]}" y="${Y.label}" font-family="${MONO}" font-size="10" fill="${t.no}" letter-spacing="3.5">NOT LOOKING FOR</text>
-  <g font-family="${SANS}" font-size="16">
+  <text x="${COLS[0]}" y="${Y.label}" font-size="13" font-weight="500" fill="${t.yes}" letter-spacing="2.4">LOOKING FOR</text>
+  <text x="${COLS[1]}" y="${Y.label}" font-size="13" font-weight="500" fill="${t.no}" letter-spacing="2.4">NOT LOOKING FOR</text>
+  <g font-size="18">
     ${list(card.lookingFor, COLS[0], dot, t.body)}
     ${list(card.notLookingFor, COLS[1], cross, t.noText)}
   </g>
 
   <line x1="${PAD}" y1="${Y.rule2}" x2="${W - PAD}" y2="${Y.rule2}" stroke="${t.rule}"/>
-  <g font-family="${MONO}">
+  <g>
     ${facts}
   </g>
 </svg>

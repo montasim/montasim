@@ -9,11 +9,13 @@
 -->
 
 <!-- Open to Work card (scripts/build-open-to-work-card.mjs; delete it when no longer looking) -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile/open-to-work-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile/open-to-work-light.svg" />
-  <img src="assets/profile/open-to-work-dark.svg" width="100%" alt="Mohammad Montasim Al Mamun Shuvo, AI-First Full-Stack Engineer, is open to work. Looking for senior frontend or full-stack product roles on real-time, AI-driven or SaaS products; remote, hybrid, or on-site in Dhaka. Not looking for junior or mid-level roles. Full-time, available after notice, timezone UTC+6." />
-</picture>
+<a href="https://montasim.dev/contact">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/profile/open-to-work-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/profile/open-to-work-light.svg" />
+    <img src="assets/profile/open-to-work-dark.svg" width="100%" alt="Contact Montasim. Mohammad Montasim Al Mamun Shuvo is open to work. Looking for Forward Deployed Engineer (FDE) and senior full-stack product roles. Remote, hybrid, or on-site in Dhaka. Not looking for junior or mid-level roles. Full-time, part-time, consultancy, or freelance. Available after notice, timezone UTC+6 (Dhaka)." />
+  </picture>
+</a>
 
 </br>
 </br>
